@@ -1,0 +1,1 @@
+The Bible Module Schema
