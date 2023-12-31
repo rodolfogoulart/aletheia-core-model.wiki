@@ -78,8 +78,8 @@ class Book {
 |2| Apocryphal
 |3| Other
 
-The App consider the books that has on **cannon Protestant **as his main core, but another books can be set without the range of book on this list.
-**One important consideration is that in some parts of app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
+The App consider the books that has on **Protestant cannon** as his main core, but another books can be set without the range of book on this list.
+**One important consideration is that in some parts of the app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
 | id | name              | abrev | division |
 | -- | ----------------- | ----- | -------- |
 | 1  | Gênesis           | Gn    | 0        |
@@ -174,13 +174,13 @@ abstract class VerseCore {
 |numberChapter | int | yes| number of the chapter|
 |numberVerse| int |yes | number of the verse
 |numberVerseEnd| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
-|content| List of Json String| yes | the content of the verse in his format (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
+|content| List of Json String| yes | the content of the verse in his style (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
 |contentWithOutFormat| String | yes| the all verse without format, this include if verse is joined
 
 ## Content Schema 
 > **_(Json Only)_**
 
-**Content** is used on table [Verse](#table-verse) as Json String. This is the core to view the verse text with all formats, please see the **Attributes** that is supported in Aletheia, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content, if the text has text with style, with words that has style need to be in one sequence.
+**Content** is used on table [Verse](#table-verse) as Json String. This is the core to view the verse text with all information and style, please see the **Attributes** that is supported in Aletheia Bible, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content, if the text has style, the words that has style need to be in one sequence.
 ```Dart
 class Content {
   int seq; //sq
