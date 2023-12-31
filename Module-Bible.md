@@ -1,4 +1,4 @@
-The Bible Module Schema 
+# The Bible Module Schema 
 
 ```Dart
 class BibleVersion {
@@ -45,6 +45,8 @@ class BibleVersionBooks {
 | nameTranslation | String | no | Name used on translation, if not set, will be used the name on the [table book](#table-book)|
 | abrevTranslation| String | no | Abreviation of the book, if not set, will be used the abreviation on the [table book](#table-book)|
 
+***
+
 ## Table Book
 ```Dart
 class Book {
@@ -60,15 +62,21 @@ class Book {
 ```
 
 | Column| Type| Required| Description|Default Value
-| ------ | ------ | ------ | ------ | ------ 
-| id| int | yes |
-| name | String | yes | Name of the book (English). This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **nameTranslation**|
-| abrev | String | yes | Abreviation of the book name. This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **abrevTranslation**| 
-| division | String | yes | Division of the book [0 -> Old Testament, 1 -> new Testament, 2 -> Apocryphal, 3 -> Other]|
-| literaryGenre| String yes | Litetary Genre of the book | empty value|
-| cannon| String no | Cannon of the book| "Protestant"|
+| ------------ | ------ | --- | ------ | ------ 
+| id           | int    | yes |
+| name         | String | yes | Name of the book (English). This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **nameTranslation**|
+| abrev        | String | yes | Abreviation of the book name. This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **abrevTranslation**| 
+| division     | String | yes | [Division](#book-division) of the book [0 -> Old Testament, 1 -> new Testament, 2 -> Apocryphal, 3 -> Other]|
+| literaryGenre| String | yes | Litetary Genre of the book | empty value|
+| cannon       | String | no  | Cannon of the book| "Protestant"|
 
-
+### Book Division
+| id | division
+| -- | ----
+|0| Old Testament
+|1| New Testament
+|2| Apocryphal
+|3| Other
 
 The App consider the books that has on **cannon Protestant **as his main core, but another books can be set without the range of book on this list.
 **One important consideration is that in some parts of app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
@@ -166,11 +174,11 @@ abstract class VerseCore {
 |numberChapter | int | yes| number of the chapter|
 |numberVerse| int |yes | number of the verse
 |numberVerseEnd| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
-|content| Json String value| yes | the content of the verse in his format (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
+|content| List of Json String| yes | the content of the verse in his format (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
 |contentWithOutFormat| String | yes| the all verse without format, this include if verse is joined
 
 ## Content Schema 
-**_(Json Only)_**
+> **_(Json Only)_**
 
 **Content** is used on table [Verse](#table-verse) as Json String. This is the core to view the verse text with all formats, please see the **Attributes** that is supported in Aletheia, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content, if the text has text with style, with words that has style need to be in one sequence.
 ```Dart
@@ -208,7 +216,7 @@ class Content {
 |pr| bool| no| use this if is new line and need to Capitalize the first word|
 
 ## Attributes object
-_**(Json only)**_
+> _**(Json only)**_
 
 ```Dart 
 enum Attributes {bold,
@@ -230,7 +238,7 @@ enum Attributes {bold,
 |fontSize| int| plus to font size
 
 ## Reference object
-_**(Json only)**_
+> _**(Json only)**_
 
 ```Dart
 class Reference {
@@ -249,4 +257,4 @@ class Reference {
 | verseNumber| int | no| number of verse
 |endChapterNumber| int| no| number of chapter reference end
 |endVerseNumber| int | no| number of verse reference end
-|verseNumbers| List int| no | ***Not implemented yet
+|verseNumbers| List of int| no | ***Not implemented yet
