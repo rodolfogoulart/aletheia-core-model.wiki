@@ -38,12 +38,12 @@ class BibleVersionBooks {
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
-| idBook | int | yes | Id related to book|
-| idBibleVersion | int | yes | Id related to the bible version|
+| idBook | int | yes | Id related to [Book](#table-book)|
+| idBibleVersion | int | yes | Id related to the [Table BibleVersion](#table-bibleversion)|
 | sequence | int | no | sequence of the book, to order when show the books of this version|
 | numberChapters | int | no | number of chapter that the book contain|
-| nameTranslation | String | no | Name used on translation, normaly the database contain the books of the protestant cannon|
-| abrevTranslation| String | no | Abreviation of the book|
+| nameTranslation | String | no | Name used on translation, if not set, will be used the name on the [table book](#table-book)|
+| abrevTranslation| String | no | Abreviation of the book, if not set, will be used the abreviation on the [table book](#table-book)|
 
 ## Table Book
 ```Dart
@@ -62,12 +62,84 @@ class Book {
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
-| name | String | yes | Name of the book (English) |
-| abrev | String | yes | Abreviation of the book name| 
-| division | String | yes | Division of the book [OT -> Old Testament, NT -> new Testament, A -> Apocryphal, O -> Other]|
+| name | String | yes | Name of the book (English). This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **nameTranslation**|
+| abrev | String | yes | Abreviation of the book name. This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **abrevTranslation**| 
+| division | String | yes | Division of the book [0 -> Old Testament, 1 -> new Testament, 2 -> Apocryphal, 3 -> Other]|
 | literaryGenre| String yes | Litetary Genre of the book | empty value|
 | cannon| String no | Cannon of the book| "Protestant"|
 
+
+
+The App consider the books that has on **cannon Protestant **as his main core, but another books can be set without the range of book on this list.
+**One important consideration is that in some parts of app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
+| id | name              | abrev | division |
+| -- | ----------------- | ----- | -------- |
+| 1  | Gênesis           | Gn    | 0        |
+| 2  | Êxodo             | Êx    | 0        |
+| 3  | Levítico          | Lv    | 0        |
+| 4  | Números           | Nm    | 0        |
+| 5  | Deuteronômio      | Dt    | 0        |
+| 6  | Josué             | Js    | 0        |
+| 7  | Juízes            | Jz    | 0        |
+| 8  | Rute              | Rt    | 0        |
+| 9  | 1 Samuel          | 1 Sm  | 0        |
+| 10 | 2 Samuel          | 2 Sm  | 0        |
+| 11 | 1 Reis            | 1 Rs  | 0        |
+| 12 | 2 Reis            | 2 Rs  | 0        |
+| 13 | 1 Crônicas        | 1 Cr  | 0        |
+| 14 | 2 Crônicas        | 2 Cr  | 0        |
+| 15 | Esdras            | Ed    | 0        |
+| 16 | Neemias           | Ne    | 0        |
+| 17 | Ester             | Et    | 0        |
+| 18 | Jó                | Jó    | 0        |
+| 19 | Salmos            | Sl    | 0        |
+| 20 | Provérbios        | Pv    | 0        |
+| 21 | Eclesiastes       | Ec    | 0        |
+| 22 | Cânticos          | Ct    | 0        |
+| 23 | Isaías            | Is    | 0        |
+| 24 | Jeremias          | Jr    | 0        |
+| 25 | Lamentações       | Lm    | 0        |
+| 26 | Ezequiel          | Ez    | 0        |
+| 27 | Daniel            | Dn    | 0        |
+| 28 | Oséias            | Os    | 0        |
+| 29 | Joel              | Jl    | 0        |
+| 30 | Amós              | Am    | 0        |
+| 31 | Obadias           | Ob    | 0        |
+| 32 | Jonas             | Jn    | 0        |
+| 33 | Miquéias          | Mq    | 0        |
+| 34 | Naum              | Na    | 0        |
+| 35 | Habacuque         | Hc    | 0        |
+| 36 | Sofonias          | Sf    | 0        |
+| 37 | Ageu              | Ag    | 0        |
+| 38 | Zacarias          | Zc    | 0        |
+| 39 | Malaquias         | Ml    | 0        |
+| 40 | Mateus            | Mt    | 1        |
+| 41 | Marcos            | Mc    | 1        |
+| 42 | Lucas             | Lc    | 1        |
+| 43 | João              | Jo    | 1        |
+| 44 | Atos              | At    | 1        |
+| 45 | Romanos           | Rm    | 1        |
+| 46 | 1 Coríntios       | 1 Co, | 1        |
+| 47 | 2 Coríntios       | 2 Co  | 1        |
+| 48 | Gálatas           | Gl    | 1        |
+| 49 | Efésios           | Ef    | 1        |
+| 50 | Filipenses        | Fp    | 1        |
+| 51 | Colossenses       | Cl    | 1        |
+| 52 | 1 Tessalonicenses | 1 Ts  | 1        |
+| 53 | 2 Tessalonicenses | 2 Ts  | 1        |
+| 54 | 1 Timóteo         | 1 Tm  | 1        |
+| 55 | 2 Timóteo         | 2 Tm  | 1        |
+| 56 | Tito              | Tt    | 1        |
+| 57 | Filemom           | Fm    | 1        |
+| 58 | Hebreus           | Hb    | 1        |
+| 59 | Tiago             | Tg    | 1        |
+| 60 | 1 Pedro           | 1 Pe  | 1        |
+| 61 | 2 Pedro           | 2 Pe  | 1        |
+| 62 | 1 João            | 1 Jo  | 1        |
+| 63 | 2 João            | 2 Jo  | 1        |
+| 64 | 3 João            | 3 Jo  | 1        |
+| 65 | Judas             | Jd    | 1        |
+| 66 | Apocalipse        | Ap    | 1        |
 
 ***
 
@@ -90,14 +162,17 @@ abstract class VerseCore {
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
 |idBibleVersion| int | yes | id of bible version| 
-| idBook | int | yes | book id
+| idBook | int | yes | book id, see [Table Book](#table-book)
 |numberChapter | int | yes| number of the chapter|
 |numberVerse| int |yes | number of the verse
 |numberVerseEnd| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
-|content| Json String value| yes | the content of the verse in his format (bold, break line, italic, Jesus words, ...), see **Content** 
-|contentWithOutFormat| String | yes| the verse without format
+|content| Json String value| yes | the content of the verse in his format (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
+|contentWithOutFormat| String | yes| the all verse without format, this include if verse is joined
 
-## Content Schema for Json Generation
+## Content Schema 
+**_(Json Only)_**
+
+**Content** is used on table [Verse](#table-verse) as Json String. This is the core to view the verse text with all formats, please see the **Attributes** that is supported in Aletheia, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content, if the text has text with style, with words that has style need to be in one sequence.
 ```Dart
 class Content {
   int seq; //sq
@@ -106,6 +181,7 @@ class Content {
   TypeContent typeContent; //tC
   Map<String, dynamic>? attributes; //at
   List<String>? refLexicos; //rS
+  @Deprecated
   List<SubText>? subText; //sT
   String? anottation; //an
   String? comment; // cm
@@ -131,7 +207,9 @@ class Content {
 |fn| String| no| footnotes of this text ***Not implemented yet|
 |pr| bool| no| use this if is new line and need to Capitalize the first word|
 
-## Attributes object (Json only)
+## Attributes object
+_**(Json only)**_
+
 ```Dart 
 enum Attributes {bold,
   italic,
@@ -151,7 +229,9 @@ enum Attributes {bold,
 |jesuswords| bool| if true, words will be red
 |fontSize| int| plus to font size
 
-## Reference object (Json only)
+## Reference object
+_**(Json only)**_
+
 ```Dart
 class Reference {
   int bookNumber;
