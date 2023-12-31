@@ -1,5 +1,6 @@
 The Bible Module Schema 
 
+```Dart
 class BibleVersion {
   int id;
   String? language;
@@ -8,6 +9,7 @@ class BibleVersion {
   String? copyright;
   bool? hasStrong;
 }
+```
 
 ## Table BibleVersion
 | Column| Type| Required| Description| Default Value
@@ -21,6 +23,7 @@ class BibleVersion {
 
 
 ## Table BibleVersionBooks
+```Dart
 class BibleVersionBooks {
   int? id;
   int idBook;
@@ -30,6 +33,7 @@ class BibleVersionBooks {
   String? nameTranslation;
   String? abrevTranslation;
 }
+```
 
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
@@ -42,20 +46,18 @@ class BibleVersionBooks {
 | abrevTranslation| String | no | Abreviation of the book|
 
 ## Table Book
+```Dart
 class Book {
-  //id need to be unique and a constant
   int id;
   //overwrite on [BibleVersionBooks]
   String name;
   //overwrite on [BibleVersionBooks]
   String abrev;
   Division division;
-
-  ///the literary genre of the book
   String literaryGenre;
   String? cannon;
 }
-
+```
 
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
@@ -71,21 +73,19 @@ class Book {
 
 
 ## Table Verse
+```Dart
 abstract class VerseCore {
   int id;
   int idBibleVersion;
   int idBook;
-
   int numberChapter;
   int numberVerse;
-
   ///for some type of bible version that has verses jointed
   int? numberVerseEnd;
   List<Content> content;
-
   String contentWithOutFormat;
 }
-
+```
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
@@ -98,37 +98,26 @@ abstract class VerseCore {
 |contentWithOutFormat| String | yes| the verse without format
 
 ## Content Schema for Json Generation
+```Dart
 class Content {
   int seq; //sq
-
   ///to the text have breakline need to have \n with the text
   String text; //T
-
-  ///aways use
-  ///
-  ///toMap => result.addAll({'typeContent': typeContent.name});
-  ///
-  ///fromMap=> typeContent: TypeContent.values.byName(map['typeContent']),
   TypeContent typeContent; //tC
   Map<String, dynamic>? attributes; //at
   List<String>? refLexicos; //rS
-
-  ///case the text has more attributes but refer the same **strong, anottation, comment, reference, etc...**
-  ///
-  ///each `[subText]` inherits the attributes from the `[text]` abouve, so if the [text] has the attribute `bold = true`, and the [subText] dont has bold, [subText] need to have the attribute `bold = false` to reverse
   List<SubText>? subText; //sT
   String? anottation; //an
   String? comment; // cm
   //can be a list of references
   List<Reference>? reference; //rf
   String? footnote; //fn
-
   ///tag that represents the beginning of a paragraph
   ///
   ///the first letter will be bold
   bool? paragraph; //pr
 }
-
+```
 | Name| Type| Required| Description|Values Description
 | ------ | ------ | ------ | ------ | ------ 
 | sq| int | yes | sequence of the data|
@@ -143,13 +132,15 @@ class Content {
 |pr| bool| no| use this if is new line and need to Capitalize the first word|
 
 ## Attributes object (Json only)
- bold,
+```Dart 
+enum Attributes {bold,
   italic,
   underline,
   color,
   backgroundColor,
   jesuswords,
-  fontSize,
+  fontSize,}
+```
 | Name| Type| Obs
 | ------ | ------ | ------
 |bold| bool| 
@@ -161,6 +152,7 @@ class Content {
 |fontSize| int| plus to font size
 
 ## Reference object (Json only)
+```Dart
 class Reference {
   int bookNumber;
   int chapterNumber;
@@ -169,7 +161,7 @@ class Reference {
   int? endVerseNumber;
   List<int>? verseNumbers;
 }
-
+```
 | Name| Type| Required| Description
 | ------ | ------ | ------ | ------ 
 |bookNumber| int| yes| id of book| 
