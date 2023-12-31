@@ -202,7 +202,7 @@ class Content {
   bool? paragraph; //pr
 }
 ```
-| Name| Type| Required| Description|Values Description
+| key Name| Type| Required| Description|Values Description
 | ------ | ------ | ------ | ------ | ------ 
 | sq| int | yes | sequence of the data|
 | T| String | yes | the text. if the text has break line, need to have \n|
@@ -227,7 +227,7 @@ enum Attributes {bold,
   jesuswords,
   fontSize,}
 ```
-| Name| Type| Obs
+| key| Type| Obs
 | ------ | ------ | ------
 |bold| bool| 
 |italic| bool
@@ -250,7 +250,7 @@ class Reference {
   List<int>? verseNumbers;
 }
 ```
-| Name| Type| Required| Description
+| key| Type| Required| Description
 | ------ | ------ | ------ | ------ 
 |bookNumber| int| yes| id of book| 
 | chapterNumber| int | yes| numberof chapter
