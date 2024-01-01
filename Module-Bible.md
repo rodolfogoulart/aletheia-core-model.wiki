@@ -1,5 +1,7 @@
 # The Bible Module Schema 
 
+## Table BibleVersion
+> On database table is rename to **bible_version**
 ```Dart
 class BibleVersion {
   int id;
@@ -11,18 +13,26 @@ class BibleVersion {
 }
 ```
 
-## Table BibleVersion
 | Column| Type| Required| Description| Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
 | language| String | no | if not informed, deafalt = "pr-br" |pt-br|
-| versionName | String | yes | Version name of the bible|
-| versionAbrev | String | yes | Version abreviation|
+| version_name | String | yes | Version name of the bible|
+| version_abrev | String | yes | Version abreviation|
 | copyright| String | no | copyright informed of the bible|
-| hasStrong | bool | no | inform if this version has Strong Reference associated | false|
+| has_strong | bool | no | inform if this version has Strong Reference associated | false|
 
+```SQL
+insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `version_abrev`, `version_name`) values ('Dr. Jonathan Gallagher. Lançado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0 Não Adaptada. Para correções envie email para jonathangallagherfbv@gmail.com  Dr. Jonathan Gallagher. Released under Creative Commons Attribution-ShareAlike 4.0 Unported License. For corrections send email to jonathangallagherfbv@gmail.com', '0', '4', 'pt-br', 'BLT', 'Biblia Livre Para Todos')
+```
+> Data from the SQL
+
+| id | language | version_name            | version_abrev | copyright                                                                                                                                                                                                                                                                                                                                    | has_strong |
+| -- | -------- | ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
+| 4  | pt-br    | Biblia Livre Para Todos | BLT           | Dr. Jonathan Gallagher. Lançado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0 Não Adaptada. Para correções envie email para jonathangallagherfbv@gmail.com  Dr. Jonathan Gallagher. Released under Creative Commons Attribution-ShareAlike 4.0 Unported License. For corrections send email to jonathangallagherfbv@gmail.com | 0          |
 
 ## Table BibleVersionBooks
+> On database table is rename to **bible_version_books**
 ```Dart
 class BibleVersionBooks {
   int? id;
@@ -38,16 +48,17 @@ class BibleVersionBooks {
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
-| idBook | int | yes | Id related to [Book](#table-book)|
-| idBibleVersion | int | yes | Id related to the [Table BibleVersion](#table-bibleversion)|
+| id_book | int | yes | Id related to [Book](#table-book)|
+| id_bible_version | int | yes | Id related to the [Table BibleVersion](#table-bibleversion)|
 | sequence | int | no | sequence of the book, to order when show the books of this version|
-| numberChapters | int | no | number of chapter that the book contain|
-| nameTranslation | String | no | Name used on translation, if not set, will be used the name on the [table book](#table-book)|
-| abrevTranslation| String | no | Abreviation of the book, if not set, will be used the abreviation on the [table book](#table-book)|
+| number_chapters | int | no | number of chapter that the book contain|
+| name_translation | String | no | Name used on translation, if not set, will be used the name on the [table book](#table-book)|
+| abrev_translation| String | no | Abreviation of the book, if not set, will be used the abreviation on the [table book](#table-book)|
 
 ***
 
 ## Table Book
+> On database table is rename to **book**
 ```Dart
 class Book {
   int id;
@@ -67,7 +78,7 @@ class Book {
 | name         | String | yes | Name of the book (English). This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **nameTranslation**|
 | abrev        | String | yes | Abreviation of the book name. This field is overrided in [Table BibleVersionBook](#table-bibleversionbooks)  by the field **abrevTranslation**| 
 | division     | String | yes | [Division](#book-division) of the book [0 -> Old Testament, 1 -> new Testament, 2 -> Apocryphal, 3 -> Other]|
-| literaryGenre| String | yes | Litetary Genre of the book | empty value|
+| literary_genre| String | yes | Litetary Genre of the book | empty value|
 | cannon       | String | no  | Cannon of the book| "Protestant"|
 
 ### Book Division
@@ -153,6 +164,7 @@ The App consider the books that has on **Protestant cannon** as his main core, b
 
 
 ## Table Verse
+> On database table is rename to **verse**
 ```Dart
 abstract class VerseCore {
   int id;
@@ -169,13 +181,13 @@ abstract class VerseCore {
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
-|idBibleVersion| int | yes | id of bible version| 
-| idBook | int | yes | book id, see [Table Book](#table-book)
-|numberChapter | int | yes| number of the chapter|
-|numberVerse| int |yes | number of the verse
-|numberVerseEnd| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
+|id_bible_version| int | yes | id of bible version| 
+|id_book | int | yes | book id, see [Table Book](#table-book)
+|number_chapter | int | yes| number of the chapter|
+|number_verse| int |yes | number of the verse
+|number_verse_end| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
 |content| List of Json String| yes | the content of the verse in his style (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
-|contentWithOutFormat| String | yes| the all verse without format, this include if verse is joined
+|content_with_out_format| String | yes| the all verse without format, this include if verse is joined
 
 ## Content Schema 
 > **_(Json Only)_**
