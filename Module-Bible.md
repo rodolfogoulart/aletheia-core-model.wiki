@@ -1,6 +1,7 @@
 # The Bible Module Schema 
 
 ## Table BibleVersion
+> [!IMPORTANT]
 > On database table is rename to **bible_version**
 ```Dart
 class BibleVersion {
@@ -25,6 +26,7 @@ class BibleVersion {
 ```SQL
 insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `version_abrev`, `version_name`) values ('Dr. Jonathan Gallagher. Lançado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0 Não Adaptada. Para correções envie email para jonathangallagherfbv@gmail.com  Dr. Jonathan Gallagher. Released under Creative Commons Attribution-ShareAlike 4.0 Unported License. For corrections send email to jonathangallagherfbv@gmail.com', '0', '4', 'pt-br', 'BLT', 'Biblia Livre Para Todos')
 ```
+> [!NOTE]
 > Data from the SQL
 
 | id | language | version_name            | version_abrev | copyright                                                                                                                                                                                                                                                                                                                                    | has_strong |
@@ -34,6 +36,7 @@ insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `versi
 ***
 
 ## Table BibleVersionBooks
+> [!IMPORTANT]
 > On database table is rename to **bible_version_books**
 
 _The table BibleVersionBooks is used to set the books that go to the version of bible. Some bible has only the New Testament, others has only the Old Testament and others bouth, other like Apocrypha can have other books not included on protestant cannon. If the version have another book not included on the list of books displayed on [books doc](#table-book), need to include on [table book](#table-book), and set the book on the version, and the sequence of display of this book._
@@ -66,6 +69,7 @@ insert into `bible_version_books` (`abrev_translation`, `id`, `id_bible_version`
 ***
 
 ## Table Book
+> [!IMPORTANT]
 > On database table is rename to **book**
 ```Dart
 class Book {
@@ -176,6 +180,7 @@ insert into `book` (`abrev`, `cannon`, `division`, `id`, `literary_genre`, `name
 
 
 ## Table Verse
+> [!IMPORTANT]
 > On database table is rename to **verse**
 ```Dart
 abstract class VerseCore {
@@ -226,18 +231,18 @@ class Content {
   bool? paragraph; //pr
 }
 ```
-| key Name| Type| Required| Description|Values Description
-| ------ | ------ | ------ | ------ | ------ 
-| sq| int | yes | sequence of the data|
-| T| String | yes | the text. if the text has break line, need to have \n|
-| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]
-| at| Json string| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|
-|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)
-|an| String | no| anottation of this text
-|cm| String | no | commentary of this text
-|rf| List String| no| List of references of this text, see **Reference**
-|fn| String| no| footnotes of this text ***Not implemented yet|
-|pr| bool| no| use this if is new line and need to Capitalize the first word|
+| key Name| Type| Required| Description|Values Description|Implemented?
+| ------ | ------ | ------ | ------ | ------| ------ 
+| sq| int | yes | sequence of the data||[👍🏼]
+| T| String | yes | the text. if the text has break line, need to have \n|||[👍🏼]
+| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]|[👍🏼]
+| at| Json string| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|[👍🏼]
+|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[👍🏼]
+|an| String | no| anottation of this text||[👎🏼]
+|cm| String | no | commentary of this text||[👎🏼]
+|rf| List String| no| List of references of this text, see **Reference**||[👎🏼]
+|fn| String| no| footnotes of this text ***Not implemented yet||[👎🏼]
+|pr| bool| no| use this if is new line and need to Capitalize the first word||[👎🏼]
 
 ### _Example of Content **with title**_
 ```Json
@@ -405,7 +410,9 @@ enum Attributes {bold,
 ```
 
 ## Reference object
+> [!IMPORTANT] 
 > _**(Json only)**_
+> Not implemented yet to display. Current version **1.0.0.8**
 
 ```Dart
 class Reference {
