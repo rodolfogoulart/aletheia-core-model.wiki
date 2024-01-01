@@ -80,7 +80,7 @@ class Book {
 
 The App consider the books that has on **Protestant cannon** as his main core, but another books can be set without the range of book on this list.
 **One important consideration is that in some parts of the app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
-| id | name              | abrev | division |
+| id | name              | abrev | [division](#book-division) |
 | -- | ----------------- | ----- | -------- |
 | 1  | Gênesis           | Gn    | 0        |
 | 2  | Êxodo             | Êx    | 0        |
@@ -206,14 +206,147 @@ class Content {
 | ------ | ------ | ------ | ------ | ------ 
 | sq| int | yes | sequence of the data|
 | T| String | yes | the text. if the text has break line, need to have \n|
-| tC| String| yes| type of content| [verse, title]
-| at| Json string| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), jesuswords (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|
-|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| 
+| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]
+| at| Json string| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|
+|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)
 |an| String | no| anottation of this text
 |cm| String | no | commentary of this text
 |rf| List String| no| List of references of this text, see **Reference**
 |fn| String| no| footnotes of this text ***Not implemented yet|
 |pr| bool| no| use this if is new line and need to Capitalize the first word|
+
+### _Example of Content **with title**_
+```Json
+[
+  {
+    "sq": 0,
+    "T": "A criação dos céus e da terra",
+    "tC": "title"
+  },
+  {
+    "sq": 1,
+    "T": "     No princípio, Deus criou os céus e a terra.",
+    "tC": "verse"
+  }
+]
+```
+
+### _Example of Content **with Lexico reference**_
+```Json
+[
+  {
+    "sq": 0,
+    "T": "No ",
+    "tC": "verse",
+    "rS": [],
+    "pr": true
+  },
+  {
+    "sq": 1,
+    "T": "princípio",
+    "tC": "verse",
+    "rS": [
+      "H7225"
+    ]
+  },
+  {
+    "sq": 2,
+    "T": ", ",
+    "tC": "verse"
+  },
+  {
+    "sq": 3,
+    "T": "criou ",
+    "tC": "verse",
+    "rS": [
+      "H1254",
+      "8804",
+      "H853"
+    ]
+  },
+  {
+    "sq": 4,
+    "T": "Deus ",
+    "tC": "verse",
+    "rS": [
+      "H430"
+    ]
+  },
+  {
+    "sq": 5,
+    "T": "os ",
+    "tC": "verse",
+    "rS": []
+  },
+  {
+    "sq": 6,
+    "T": "céus ",
+    "tC": "verse",
+    "rS": [
+      "H8064"
+    ]
+  },
+  {
+    "sq": 7,
+    "T": "e ",
+    "tC": "verse",
+    "rS": [
+      "H853"
+    ]
+  },
+  {
+    "sq": 8,
+    "T": "a ",
+    "tC": "verse",
+    "rS": []
+  },
+  {
+    "sq": 9,
+    "T": "terra",
+    "tC": "verse",
+    "rS": [
+      "H776"
+    ]
+  },
+  {
+    "sq": 10,
+    "T": ". ",
+    "tC": "verse"
+  }
+]
+```
+
+### _Example of Content **with Jesus Words in highlight**_
+```Json
+[
+  {
+    "sq": 0,
+    "T": "Em seguida, disse-lhe Jesus: ",
+    "tC": "verse",
+    "at": {},
+    "rS": [],
+    "pr": false
+  },
+  {
+    "sq": 1,
+    "T": "“Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.” ",
+    "tC": "verse",
+    "at": {
+      "jesuswords": true
+    },
+    "rS": [],
+    "pr": false
+  },
+  {
+    "sq": 2,
+    "T": " Um comandante romano crente",
+    "tC": "verse",
+    "at": {},
+    "rS": [],
+    "pr": false
+  }
+]
+```
 
 ## Attributes object
 > _**(Json only)**_
