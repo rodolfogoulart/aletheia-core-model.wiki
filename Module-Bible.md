@@ -31,8 +31,12 @@ insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `versi
 | -- | -------- | ----------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------- |
 | 4  | pt-br    | Biblia Livre Para Todos | BLT           | Dr. Jonathan Gallagher. Lançado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0 Não Adaptada. Para correções envie email para jonathangallagherfbv@gmail.com  Dr. Jonathan Gallagher. Released under Creative Commons Attribution-ShareAlike 4.0 Unported License. For corrections send email to jonathangallagherfbv@gmail.com | 0          |
 
+***
+
 ## Table BibleVersionBooks
 > On database table is rename to **bible_version_books**
+
+_The table BibleVersionBooks is used to set the books that go to the version of bible. Some bible has only the New Testament, others has only the Old Testament and others bouth, other like Apocrypha can have other books not included on protestant cannon. If the version have another book not included on the list of books displayed on [books doc](#table-book), need to include on [table book](#table-book), and set the book on the version, and the sequence of display of this book._
 ```Dart
 class BibleVersionBooks {
   int? id;
@@ -54,6 +58,10 @@ class BibleVersionBooks {
 | number_chapters | int | no | number of chapter that the book contain|
 | name_translation | String | no | Name used on translation, if not set, will be used the name on the [table book](#table-book)|
 | abrev_translation| String | no | Abreviation of the book, if not set, will be used the abreviation on the [table book](#table-book)|
+
+```SQL
+insert into `bible_version_books` (`abrev_translation`, `id`, `id_bible_version`, `id_book`, `name_translation`, `number_chapters`, `sequence`) values ('Mt', '661', '4', '40', 'Mateus', '28', '40')
+```
 
 ***
 
@@ -89,8 +97,8 @@ class Book {
 |2| Apocryphal
 |3| Other
 
-The App consider the books that has on **Protestant cannon** as his main core, but another books can be set without the range of book on this list.
-**One important consideration is that in some parts of the app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed.
+_The App consider the books that has on **Protestant cannon** as his main core, but another books can be set without the range of book on this list._
+_**One important consideration is that in some parts of the app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed._
 | id | name              | abrev | [division](#book-division) |
 | -- | ----------------- | ----- | -------- |
 | 1  | Gênesis           | Gn    | 0        |
@@ -159,6 +167,10 @@ The App consider the books that has on **Protestant cannon** as his main core, b
 | 64 | 3 João            | 3 Jo  | 1        |
 | 65 | Judas             | Jd    | 1        |
 | 66 | Apocalipse        | Ap    | 1        |
+
+```SQL
+insert into `book` (`abrev`, `cannon`, `division`, `id`, `literary_genre`, `name`) values ('Mt', 'Protestante', '1', '40', , 'Mateus')
+```
 
 ***
 
@@ -381,6 +393,16 @@ enum Attributes {bold,
 |backgroundColor| int| int value of the backgound color|
 |jesuswords| bool| if true, words will be red
 |fontSize| int| plus to font size
+
+>key "at" can be passed to the [content](#content-schema) to set the style to the text
+```JSON
+"at": {
+      "jesuswords": true,
+      "bold": true,
+      "italic":true,
+      "underline": true
+    },
+```
 
 ## Reference object
 > _**(Json only)**_
