@@ -19,6 +19,10 @@ class BibleVersion {
 }
 ```
 
+```SQL
+CREATE TABLE "bible_version" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "language" TEXT NULL, "version_name" TEXT NULL, "version_abrev" TEXT NULL, "copyright" TEXT NULL, "has_strong" INTEGER NULL DEFAULT 0 CHECK ("has_strong" IN (0, 1)))
+```
+
 | Column| Type| Required| Description| Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
@@ -56,7 +60,9 @@ class BibleVersionBooks {
   String? abrevTranslation;
 }
 ```
-
+```SQL
+CREATE TABLE "bible_version_books" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "id_book" INTEGER NOT NULL REFERENCES book (id), "id_bible_version" INTEGER NOT NULL REFERENCES bible_version (id), "sequence" INTEGER NULL, "number_chapters" INTEGER NULL, "name_translation" TEXT NULL, "abrev_translation" TEXT NULL)
+```
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
@@ -88,7 +94,9 @@ class Book {
   String? cannon;
 }
 ```
-
+```SQL
+CREATE TABLE "book" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "name" TEXT NOT NULL, "abrev" TEXT NOT NULL, "division" TEXT NOT NULL, "literary_genre" TEXT NULL, "cannon" TEXT NULL)
+```
 | Column| Type| Required| Description|Default Value
 | ------------ | ------ | --- | ------ | ------ 
 | id           | int    | yes |
@@ -204,6 +212,9 @@ abstract class VerseCore {
   String contentWithOutFormat;
 }
 ```
+```SQL
+CREATE TABLE "verse" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "id_bible_version" INTEGER NOT NULL REFERENCES bible_version (id), "id_book" INTEGER NOT NULL REFERENCES book (id), "number_chapter" INTEGER NOT NULL, "number_verse" INTEGER NOT NULL, "content_with_out_format" TEXT NOT NULL, "number_verse_end" INTEGER NULL, "content" TEXT NULL)
+```
 | Column| Type| Required| Description|Default Value
 | ------ | ------ | ------ | ------ | ------ 
 | id| int | yes |
@@ -270,6 +281,10 @@ class Content {
     "tC": "verse"
   }
 ]
+```
+Insert example
+```SQL
+insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"A criação dos céus e da terra","tC":"title"},{"sq":1,"T":"     No princípio, Deus criou os céus e a terra.","tC":"verse"}]', 'No princípio, Deus criou os céus e a terra.', '1', '1', '1', '1', '1', NULL)
 ```
 
 ### _Example of Content **with Lexico reference**_
@@ -356,6 +371,10 @@ class Content {
   }
 ]
 ```
+Insert example
+```SQL
+insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"No ","tC":"verse","rS":[],"pr":true},{"sq":1,"T":"princípio","tC":"verse","rS":["H7225"]},{"sq":2,"T":", ","tC":"verse"},{"sq":3,"T":"criou ","tC":"verse","rS":["H1254","8804","H853"]},{"sq":4,"T":"Deus ","tC":"verse","rS":["H430"]},{"sq":5,"T":"os ","tC":"verse","rS":[]},{"sq":6,"T":"céus ","tC":"verse","rS":["H8064"]},{"sq":7,"T":"e ","tC":"verse","rS":["H853"]},{"sq":8,"T":"a ","tC":"verse","rS":[]},{"sq":9,"T":"terra","tC":"verse","rS":["H776"]},{"sq":10,"T":". ","tC":"verse"}]', 'No princípio, criou Deus os céus e a terra. ', '613204', '15', '1', '1', '1', NULL)
+```
 
 ### _Example of Content **with Jesus Words in highlight**_
 ```Json
@@ -387,6 +406,10 @@ class Content {
     "pr": false
   }
 ]
+```
+Insert example
+```SQL
+insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"Em seguida, disse-lhe Jesus: ","tC":"verse","at":{},"rS":[],"pr":false},{"sq":1,"T":"“Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.” ","tC":"verse","at":{"jesuswords":true},"rS":[],"pr":false},{"sq":2,"T":" Um comandante romano crente","tC":"verse","at":{},"rS":[],"pr":false}]', 'Em seguida, disse-lhe Jesus: “Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.”  Um comandante romano crente', '353338', '14', '40', '8', '4', NULL)
 ```
 
 ## Attributes object
