@@ -108,6 +108,10 @@ class Book {
 
 _The App consider the books that has on **Protestant cannon** as his main core, but another books can be set without the range of book on this list._
 _**One important consideration is that in some parts of the app you can use the [Reference](#reference-object) passing the id of the book, so if id has not correlation with the Id set on book, the Reference will not be displayed._
+
+> [!Note]
+> You can use the table described on [MyBible.zone Doc](https://docs.google.com/document/d/12rf4Pqy13qhnAW31uKkaWNTBDTtRbNW0s7cM0vcimlA/edit) and add `+100` to the number if the book is a Apocryphal.
+
 | id | name              | abrev | [division](#book-division) |
 | -- | ----------------- | ----- | -------- |
 | 1  | Gênesis           | Gn    | 0        |
