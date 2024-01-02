@@ -5,6 +5,12 @@ You can use this to create modules.
 
 Aletheia Bible developed using Flutter and uses [_**SQLITE**_](https://pub.dev/packages/sqflite) as database. So you can create modules direct using SQLITE with the proper squema.
 
+You can find the path of the database on:
+Windows
+```
+%AppData%\Roaming\com.i53\Aletheia Bible Study
+```
+
 The modules are divided by:
 * [Bible](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible)
 * Commentary
