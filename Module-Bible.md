@@ -1,4 +1,9 @@
 # The Bible Module Schema 
+On Windows, the database path is 
+```
+%AppData%\Roaming\com.i53\Aletheia Bible Study
+```
+and the file is `dbAletheia-bible.sqlite`
 
 ## Table BibleVersion
 > [!IMPORTANT]
