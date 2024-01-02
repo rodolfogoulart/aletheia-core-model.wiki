@@ -26,7 +26,7 @@ class BibleVersion {
 | version_name | String | yes | Version name of the bible|
 | version_abrev | String | yes | Version abreviation|
 | copyright| String | no | copyright informed of the bible|
-| has_strong | bool | no | inform if this version has Strong Reference associated | false|
+| has_strong | int as bool| no | inform if this version has Strong Reference associated, [0 = false, 1 = true] | 0|
 
 ```SQL
 insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `version_abrev`, `version_name`) values ('Dr. Jonathan Gallagher. Lançado sob licença Creative Commons Atribuição-CompartilhaIgual 4.0 Não Adaptada. Para correções envie email para jonathangallagherfbv@gmail.com  Dr. Jonathan Gallagher. Released under Creative Commons Attribution-ShareAlike 4.0 Unported License. For corrections send email to jonathangallagherfbv@gmail.com', '0', '4', 'pt-br', 'BLT', 'Biblia Livre Para Todos')
