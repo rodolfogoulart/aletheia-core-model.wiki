@@ -7,7 +7,7 @@ and the file is `dbAletheia-bible.sqlite`
 
 ## Table BibleVersion
 > [!IMPORTANT]
-> On database table is rename to **bible_version**
+> On database table is rename to `bible_version`
 ```Dart
 class BibleVersion {
   int id;
@@ -42,7 +42,7 @@ insert into `bible_version` (`copyright`, `has_strong`, `id`, `language`, `versi
 
 ## Table BibleVersionBooks
 > [!IMPORTANT]
-> On database table is rename to **bible_version_books**
+> On database table is rename to `bible_version_books`
 
 _The table BibleVersionBooks is used to set the books that go to the version of bible. Some bible has only the New Testament, others has only the Old Testament and others bouth, other like Apocrypha can have other books not included on protestant cannon. If the version have another book not included on the list of books displayed on [books doc](#table-book), need to include on [table book](#table-book), and set the book on the version, and the sequence of display of this book._
 ```Dart
@@ -75,7 +75,7 @@ insert into `bible_version_books` (`abrev_translation`, `id`, `id_bible_version`
 
 ## Table Book
 > [!IMPORTANT]
-> On database table is rename to **book**
+> On database table is rename to `book`
 ```Dart
 class Book {
   int id;
@@ -186,7 +186,7 @@ insert into `book` (`abrev`, `cannon`, `division`, `id`, `literary_genre`, `name
 
 ## Table Verse
 > [!IMPORTANT]
-> On database table is rename to **verse**
+> On database table is rename to `verse`
 ```Dart
 abstract class VerseCore {
   int id;
