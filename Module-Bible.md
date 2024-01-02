@@ -214,7 +214,10 @@ abstract class VerseCore {
 ## Content Schema 
 > **_(Json Only)_**
 
-**Content** is used on table [Verse](#table-verse) as Json String. This is the core to view the verse text with all information and style, please see the **Attributes** that is supported in Aletheia Bible, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content, if the text has style, the words that has style need to be in one sequence.
+**Content** is used on table [Verse](#table-verse) as List of Json. **This is the core to view the verse text with all information and style**, please see the **Attributes** that is supported in Aletheia Bible, the App make the conversion of this attributes in style for the Text that is presented in every sequence. If the text has no attribute, normaly will be passed a List with one Content [1](#example-of-content-with-title), if the text has style, the words that has style need to be in one sequence[2](#example of-content-with-jesus-words-in-highlight).
+> [!Important]
+> Aletheia bible don't use HTML format on verse, some part of the app accept some text in HTML format like (Commentary, Dictionary, Lexico), but not in Verse. The Verse Style is build using the Content Schema described here.
+
 ```Dart
 class Content {
   int seq; //sq
@@ -238,16 +241,16 @@ class Content {
 ```
 | key Name| Type| Required| Description|Values Description|Implemented?
 | ------ | ------ | ------ | ------ | ------| ------ 
-| sq| int | yes | sequence of the data||[👍🏼]
-| T| String | yes | the text. if the text has break line, need to have \n|||[👍🏼]
-| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]|[👍🏼]
-| at| Json string| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|[👍🏼]
-|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[👍🏼]
-|an| String | no| anottation of this text||[👎🏼]
-|cm| String | no | commentary of this text||[👎🏼]
-|rf| List String| no| List of references of this text, see **Reference**||[👎🏼]
-|fn| String| no| footnotes of this text ***Not implemented yet||[👎🏼]
-|pr| bool| no| use this if is new line and need to Capitalize the first word||[👎🏼]
+| sq| int | yes | sequence of the data||[✅]
+| T| String | yes | the text. if the text has break line, need to have \n|||[✅]
+| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]|[✅]
+| at| Json [Attribute](#attributes-object)| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|[✅]
+|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[✅]
+|an| String | no| anottation of this text||[❌]
+|cm| String | no | commentary of this text||[❌]
+|rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**||[❌]
+|fn| String| no| footnotes of this text ***Not implemented yet||[❌]
+|pr| bool| no| use this if is new line and need to Capitalize the first word||[✅]
 
 ### _Example of Content **with title**_
 ```Json
@@ -417,7 +420,9 @@ enum Attributes {bold,
 ## Reference object
 > [!IMPORTANT] 
 > _**(Json only)**_
-> Not implemented yet to display. Current version **1.0.0.8**
+> Not implemented yet to display on verse. Current version **1.0.0.8**
+> This Schema is used on another part of the app to build reference, like when user add some notes.
+> Not implemented yet on current version `1.0.0.8`
 
 ```Dart
 class Reference {
