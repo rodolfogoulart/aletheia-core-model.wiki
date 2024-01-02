@@ -1,7 +1,7 @@
 # Welcome to the Aletheia Bible Documentation wiki!
 
 This Wiki describe the database of Aletheia Bible. 
-You can use this to create modules.
+You can use this to create modules. By WebScrapper or by database conversion, see [mybible.zone](https://mybible.zone/en/) or [this](https://www.ph4.org/b4_1.php?l=pt)
 
 Aletheia Bible developed using Flutter and uses [_**SQLITE**_](https://pub.dev/packages/sqflite) as database. So you can create modules direct using SQLITE with the proper squema.
 
