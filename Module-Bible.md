@@ -208,7 +208,7 @@ abstract class VerseCore {
 |number_chapter | int | yes| number of the chapter|
 |number_verse| int |yes | number of the verse
 |number_verse_end| int | yes | if version contain joined verses, use this to set the number of the verse with is joined|
-|content| List of Json String| yes | the content of the verse in his style (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
+|content| List of Json [Content](#content-schema)| yes | the content of the verse in his style (bold, break line, italic, Jesus words, ...), see [Content](#content-schema)
 |content_with_out_format| String | yes| the all verse without format, this include if verse is joined
 
 ## Content Schema 
