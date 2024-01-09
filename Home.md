@@ -18,9 +18,9 @@ The modules are divided by:
 * Commentary
   * `Store the commentary for the verse or chapter`
 * Dictionary
-  * `Store the dictionary for the words, can be bible dictionaries or language
+  * `Store the dictionary for the words, can be bible dictionaries or language`
 * Lexico
-  * `Store the Lexico dictionary
+  * `Store the Lexico dictionary`
 * NLP 
   * `NLP stands for Natural Language Processing, store the Text Analysis`
 * User 
