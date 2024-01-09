@@ -14,7 +14,7 @@ You can find the path of the database on:
 
 The modules are divided by:
 * [Bible](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible)
-  * `Contain the versions, books and the bible content
+  * `Contain the versions, books and the bible content`
 * Commentary
   * `Store the commentary for the verse or chapter`
 * Dictionary
