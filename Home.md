@@ -26,6 +26,8 @@ The modules are divided by:
 * User 
   * `To Store user data, like comments, notes, configuration, ...`
 
+***
+
 
 ## CHAT-GPT Feactures
 * The app has a feacture that make use of OpenAI
