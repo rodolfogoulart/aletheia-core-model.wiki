@@ -17,9 +17,9 @@ The modules are divided by:
   * `Contain the versions, books and the bible content`
 * [Commentary](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Commentary)
   * `Store the commentary for the verse or chapter`
-* Dictionary
+* [Dictionary](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Dictionary)
   * `Store the dictionary for the words, can be bible dictionaries or language`
-* Lexico
+* [Lexico](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Lexico)
   * `Store the Lexico dictionary`
 * NLP 
   * `NLP stands for Natural Language Processing, store the Text Analysis`
