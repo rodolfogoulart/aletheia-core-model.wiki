@@ -7,7 +7,7 @@ and the file is `dbAletheia-bible.sqlite`
 
 ## Table BibleVersion
 > [!IMPORTANT]
-> On database table is rename to `bible_version`
+> On database table is named as `bible_version`
 ```Dart
 class BibleVersion {
   int id;
