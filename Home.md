@@ -25,3 +25,16 @@ The modules are divided by:
   * `NLP stands for Natural Language Processing, store the Text Analysis`
 * User 
   * `To Store user data, like comments, notes, configuration, ...`
+
+
+## CHAT-GPT Feactures
+* The app has a feacture that make use of OpenAI
+  * You can use to get the **Context** of some word selected
+  * You can use to get the **Exegesis** of the verse selected
+> [!IMPORTANT]
+> The CHAT-GPT is a external service, so you need to signup on [OpenAI](https://platform.openai.com/) and add a [Key](https://platform.openai.com/api-keys), after this you can go to **Configure** on the app and add the Key.
+
+## Google Cloud Natural Language Feactures
+* The app has a feacture that make use of *Google Cloud Services*, more precise the [Cloud Natural Language](https://cloud.google.com/natural-language)
+> [!IMPORTANT]
+> You need to signup on [Google Cloud Services](https://console.cloud.google.com/apis/dashboard), add a [billing](https://console.cloud.google.com/billing/) to your account, and enable [Cloud Natural Language](https://console.cloud.google.com/apis/api/language.googleapis.com), add [credential](https://console.cloud.google.com/apis/credentials), export the json content and go to the app on **Configure* and add to Google Cloud Service
