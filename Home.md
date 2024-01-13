@@ -39,4 +39,13 @@ The modules are divided by:
 ## Google Cloud Natural Language Feactures
 * The app has a feacture that make use of *Google Cloud Services*, more precise the [Cloud Natural Language](https://cloud.google.com/natural-language)
 > [!IMPORTANT]
-> You need to signup on [Google Cloud Services](https://console.cloud.google.com/apis/dashboard), add a [billing](https://console.cloud.google.com/billing/) to your account, and enable [Cloud Natural Language](https://console.cloud.google.com/apis/api/language.googleapis.com), add [credential](https://console.cloud.google.com/apis/credentials), export the json content and go to the app on **Configure* and add to Google Cloud Service
+> You need to signup on [Google Cloud Services](https://console.cloud.google.com/apis/dashboard), add a [billing](https://console.cloud.google.com/billing/) to your account, and enable [Cloud Natural Language](https://console.cloud.google.com/apis/api/language.googleapis.com), add [credential](https://console.cloud.google.com/apis/credentials), export the json Key and go to the app on **Configure* and add the Json credencial to Google Cloud Service
+
+*Look at this steps from Google Tutorial*
+
+> To get metadata for a service account key:
+> In the Google Cloud console, go to the Service accounts page.
+> [Go to Service accounts](https://console.cloud.google.com/iam-admin/serviceaccounts)
+> Select a project. Show me.
+> On the Service accounts page, click the email address of the service account whose keys you want to list.
+> Click Keys. The Google Cloud console displays a list of keys for the service account, including metadata for each key.
