@@ -242,7 +242,7 @@ class Content {
   String text; //T
   TypeContent typeContent; //tC
   Map<String, dynamic>? attributes; //at
-  List<String>? refLexicos; //rS
+  List<String>? refLexicos; //[rS] old version / [rL] to new version
   @Deprecated
   List<SubText>? subText; //sT
   String? anottation; //an
@@ -260,14 +260,18 @@ class Content {
 | ------ | ------ | ------ | ------ | ------| ------ 
 | sq| int | yes | sequence of the data||[✅]
 | T| String | yes | the text. if the text has break line, need to have \n|||[✅]
-| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title]|[✅]
+| tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title] [v,t] => new version allow simplified|[✅]
 | at| Json [Attribute](#attributes-object)| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|[✅]
-|rS| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[✅]
+|rL| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[✅]
 |an| String | no| anottation of this text||[❌]
 |cm| String | no | commentary of this text||[❌]
 |rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**||[❌]
 |fn| String| no| footnotes of this text ***Not implemented yet||[❌]
 |pr| bool| no| use this if is new line and need to Capitalize the first word||[✅]
+
+> [!Update]
+> New version change the "rS" to "rL" for field refLexicos
+> New version allow a simplified version of [typeContent], the value can be used as [v] to verse and [t] to title of verse
 
 ### _Example of Content **with title**_
 ```Json
@@ -296,14 +300,14 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 0,
     "T": "No ",
     "tC": "verse",
-    "rS": [],
+    "rL": [],
     "pr": true
   },
   {
     "sq": 1,
     "T": "princípio",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H7225"
     ]
   },
@@ -316,7 +320,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 3,
     "T": "criou ",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H1254",
       "8804",
       "H853"
@@ -326,7 +330,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 4,
     "T": "Deus ",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H430"
     ]
   },
@@ -334,13 +338,13 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 5,
     "T": "os ",
     "tC": "verse",
-    "rS": []
+    "rL": []
   },
   {
     "sq": 6,
     "T": "céus ",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H8064"
     ]
   },
@@ -348,7 +352,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 7,
     "T": "e ",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H853"
     ]
   },
@@ -356,13 +360,13 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "sq": 8,
     "T": "a ",
     "tC": "verse",
-    "rS": []
+    "rL": []
   },
   {
     "sq": 9,
     "T": "terra",
     "tC": "verse",
-    "rS": [
+    "rL": [
       "H776"
     ]
   },
@@ -375,7 +379,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
 ```
 Insert example
 ```SQL
-insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"No ","tC":"verse","rS":[],"pr":true},{"sq":1,"T":"princípio","tC":"verse","rS":["H7225"]},{"sq":2,"T":", ","tC":"verse"},{"sq":3,"T":"criou ","tC":"verse","rS":["H1254","8804","H853"]},{"sq":4,"T":"Deus ","tC":"verse","rS":["H430"]},{"sq":5,"T":"os ","tC":"verse","rS":[]},{"sq":6,"T":"céus ","tC":"verse","rS":["H8064"]},{"sq":7,"T":"e ","tC":"verse","rS":["H853"]},{"sq":8,"T":"a ","tC":"verse","rS":[]},{"sq":9,"T":"terra","tC":"verse","rS":["H776"]},{"sq":10,"T":". ","tC":"verse"}]', 'No princípio, criou Deus os céus e a terra. ', '613204', '15', '1', '1', '1', NULL)
+insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"No ","tC":"verse","rL":[],"pr":true},{"sq":1,"T":"princípio","tC":"verse","rL":["H7225"]},{"sq":2,"T":", ","tC":"verse"},{"sq":3,"T":"criou ","tC":"verse","rL":["H1254","8804","H853"]},{"sq":4,"T":"Deus ","tC":"verse","rL":["H430"]},{"sq":5,"T":"os ","tC":"verse","rL":[]},{"sq":6,"T":"céus ","tC":"verse","rL":["H8064"]},{"sq":7,"T":"e ","tC":"verse","rL":["H853"]},{"sq":8,"T":"a ","tC":"verse","rL":[]},{"sq":9,"T":"terra","tC":"verse","rL":["H776"]},{"sq":10,"T":". ","tC":"verse"}]', 'No princípio, criou Deus os céus e a terra. ', '613204', '15', '1', '1', '1', NULL)
 ```
 
 ### _Example of Content **with Jesus Words in highlight**_
@@ -386,7 +390,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "T": "Em seguida, disse-lhe Jesus: ",
     "tC": "verse",
     "at": {},
-    "rS": [],
+    "rL": [],
     "pr": false
   },
   {
@@ -396,7 +400,7 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "at": {
       "jesuswords": true
     },
-    "rS": [],
+    "rL": [],
     "pr": false
   },
   {
@@ -404,14 +408,14 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
     "T": " Um comandante romano crente",
     "tC": "verse",
     "at": {},
-    "rS": [],
+    "rL": [],
     "pr": false
   }
 ]
 ```
 Insert example
 ```SQL
-insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"Em seguida, disse-lhe Jesus: ","tC":"verse","at":{},"rS":[],"pr":false},{"sq":1,"T":"“Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.” ","tC":"verse","at":{"jesuswords":true},"rS":[],"pr":false},{"sq":2,"T":" Um comandante romano crente","tC":"verse","at":{},"rS":[],"pr":false}]', 'Em seguida, disse-lhe Jesus: “Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.”  Um comandante romano crente', '353338', '14', '40', '8', '4', NULL)
+insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_version`, `id_book`, `number_chapter`, `number_verse`, `number_verse_end`) values ('[{"sq":0,"T":"Em seguida, disse-lhe Jesus: ","tC":"verse","at":{},"rL":[],"pr":false},{"sq":1,"T":"“Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.” ","tC":"verse","at":{"jesuswords":true},"rL":[],"pr":false},{"sq":2,"T":" Um comandante romano crente","tC":"verse","at":{},"rL":[],"pr":false}]', 'Em seguida, disse-lhe Jesus: “Veja que não digas isto a ninguém, mas segue, mostra teu corpo ao sacerdote, e faze a oferta que Moisés ordenou, para que sirva de testemunho.”  Um comandante romano crente', '353338', '14', '40', '8', '4', NULL)
 ```
 
 ## Attributes object
