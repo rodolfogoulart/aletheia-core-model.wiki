@@ -50,7 +50,7 @@ class CommentaryContent {
 | ------ | ------ | ------ | ------ |
 | id| int | yes | unique field
 | id_commentary| int| relationship with [Table Commentary](#table-commentary)
-| idBook| int| yes| relationship with [Table Books](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible/#table-book), see the id of the books, some book has static ID, please see the list provided on [Books Doc](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible/#table-book)
+| idBook| int| yes| relationship with [Table Books](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible/#table-book), see the id of the books, some book has static ID, please see the list provided on [Books Doc](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible/#table-book). If provided just the idBook, Aletheia app will handle as a book introduction, showing on Page Commentary for each chapter.
 | chapter| int| no| the chapter of this comment, if provided, the commentary will be loaded when the chapter is selected
 | verse| int| no| the verse of this comment, if provided need the field chapter, this will be loaded and will follow the user navegation throuth the chapter
 | verse_end| int| no| some verses has joined comment, so you can provide with the *verse*
