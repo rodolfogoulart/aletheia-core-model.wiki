@@ -36,7 +36,7 @@ The modules are divided by:
 > [!IMPORTANT]
 > The CHAT-GPT is a external service, so you need to signup on [OpenAI](https://platform.openai.com/) and add a [Key](https://platform.openai.com/api-keys), after this you can go to **Configure** on the app and add the Key.
 
-## Google Cloud Natural Language Feactures
+## Google Cloud Natural Language Features
 * The app has a feacture that make use of *Google Cloud Services*, more precise the [Cloud Natural Language](https://cloud.google.com/natural-language)
 > [!IMPORTANT]
 > You need to signup on [Google Cloud Services](https://console.cloud.google.com/apis/dashboard), add a [billing](https://console.cloud.google.com/billing/) to your account, and enable [Cloud Natural Language](https://console.cloud.google.com/apis/api/language.googleapis.com), add [credential](https://console.cloud.google.com/apis/credentials), export the json Key and go to the app on **Configure* and add the Json credencial to Google Cloud Service
