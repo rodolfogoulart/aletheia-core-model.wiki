@@ -11,6 +11,13 @@ You can find the path of the database on:
   ```
   %AppData%\Roaming\com.i53\Aletheia Bible Study
   ```
+or
+* Windows (Install from Microsoft Store)
+  ```
+  %userprofile%\AppData\Local\Packages
+  ```
+  * Look to a file that contain the name "15732i53Project.BibleAletheia_", enter the folder, inside look for "AppData\Roaming\com.i53\Aletheia Bible Study"
+    * In case you not see the directory, look at this [tutorial](https://www.lifewire.com/find-and-use-the-appdata-folder-in-windows-4771752)
 
 The modules are divided by:
 * [Bible](https://github.com/rodolfogoulart/aletheia-core-model/wiki/Module-Bible)
