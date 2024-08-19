@@ -1,4 +1,5 @@
 # To do a manual backup
+[Look this first](https://github.com/rodolfogoulart/aletheia-core-model/wiki#you-can-find-the-path-of-the-database-on)
 
 ## On Windows
 1. Acess the folder: %AppData%\com.i53\Aletheia Bible Study
