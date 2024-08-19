@@ -5,7 +5,7 @@ You can use this to create modules. By WebScrapper or by database conversion, se
 
 Aletheia Bible developed using Flutter and uses [_**SQLITE**_](https://pub.dev/packages/sqflite) as database. So you can create modules direct using SQLITE with the proper squema.
 
-You can find the path of the database on:
+# You can find the path of the database on:
 
 * Windows
   ```
