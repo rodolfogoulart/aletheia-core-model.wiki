@@ -238,7 +238,7 @@ CREATE TABLE "verse" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "id_bible
 ```Dart
 class Content {
   int seq; //sq
-  ///to the text have breakline need to have \n with the text
+  ///if the text have breakline need to have \n with the text
   String text; //T
   TypeContent typeContent; //tC
   Map<String, dynamic>? attributes; //at
