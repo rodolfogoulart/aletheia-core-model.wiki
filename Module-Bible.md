@@ -239,21 +239,30 @@ CREATE TABLE "verse" ("id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, "id_bible
 class Content {
   int seq; //sq
   ///if the text have breakline need to have \n with the text
+  @Deprecated
   String text; //T
   TypeContent typeContent; //tC
   Map<String, dynamic>? attributes; //at
   List<String>? refLexicos; //[rS] old version / [rL] to new version
-  @Deprecated
-  List<SubText>? subText; //sT
+  //Citation form for the term, don`t necessary match the lexicon reference
+  String? lemma
+  /// texts with formatting
+  List<AText>? texts; //Ts
   String? anottation; //an
   String? comment; // cm
   //can be a list of references
   List<Reference>? reference; //rf
-  String? footnote; //fn
+  List<Footnote>? footnote; //fn
   ///tag that represents the beginning of a paragraph
   ///
   ///the first letter will be bold
   bool? paragraph; //pr
+  /// indentation level for the content
+  int? indentation;
+  /// additional metadata for the content
+  Map<String, dynamic>? metadata;
+  /// quote for the content
+  String? quote;
 }
 ```
 | key Name| Type| Required| Description|Values Description|Implemented?
@@ -265,9 +274,12 @@ class Content {
 |rL| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[✅]
 |an| String | no| anottation of this text||[❌]
 |cm| String | no | commentary of this text||[❌]
-|rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**||[❌]
-|fn| List[Footnote]| no| footnotes of this text ||[✅]
+|rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**, this is typacally used on Type of Content = title||[✅]
+|fn| List [Footnote](#footnote-object)| no| footnotes of this text ||[✅]
 |pr| bool| no| use this if is new line and need to Capitalize the first word||[✅]
+|in| int| no| indentation level for the content, dont necessary need paragraph = true, but can use custom indentation for paragraph too||[✅]
+|md| Map<String, dynamic>|no|additinal metadata for the content||[❌]
+|qt| String|no| Typically used for indicating the speaker of the text||[❌]
 
 > [!Update]
 > New version change the "rS" to "rL" for field refLexicos
@@ -422,13 +434,36 @@ insert into `verse` (`content`, `content_with_out_format`, `id`, `id_bible_versi
 > _**(Json only)**_
 
 ```Dart 
-enum Attributes {bold,
+enum Attributes {
+  bold,
   italic,
   underline,
+  //add on version 1.0.12
+  underlineColor,
+  underlineThickness,
+  underlineStyle,
+
+  ///for the color of the text
   color,
+
+  ///background color
   backgroundColor,
+
+  ///Jesus words get special color
   jesuswords,
-  fontSize,}
+
+  ///+[number] to default font size
+  fontSize,
+
+  ///for the words that are highlighted by the user
+  highlight,
+
+  ///for the words that are highlighted by the user with text color
+  textColor,
+
+  ///used for the map, more in case of error
+  other,
+}
 ```
 | key| Type| Obs
 | ------ | ------ | ------
@@ -439,7 +474,8 @@ enum Attributes {bold,
 |backgroundColor| int| int value of the backgound color|
 |jesuswords| bool| if true, words will be red
 |fontSize| int| plus to font size
-
+|highlight| boolean| this is used only for the the user customization (dont use to se as default value to bible content)
+|textColor| int| int value of the color used only for the user customization (dont use to set as default value to bible content)
 >key "at" can be passed to the [content](#content-schema) to set the style to the text
 ```JSON
 "at": {
@@ -448,6 +484,52 @@ enum Attributes {bold,
       "italic":true,
       "underline": true
     },
+```
+
+## AText object
+```Dart
+class AText {
+  /// The actual text content
+  ///
+  /// use KEY [T]
+  String text;
+
+  /// Attributes of the text
+  ///
+  /// Use [TypeAttributes] map to store various attributes
+  ///
+  /// This is used to style the text
+  ///
+  /// use KEY [at]
+  Map<String, dynamic>? attributes;
+}
+```
+for attributes check ##attributes-object
+
+## Footnote object
+```Dart
+class Footnote {
+  ///[id] is the id of the footnote
+  ///
+  ///use [n1] or [n2] or [n+number] to identify the footnote
+  ///
+  ///use key `fnId` to [id] on convert to map and from map
+  ///
+  final String id;
+
+  ///[text] is the text of the footnote
+  ///
+  /// It is a list of [AText] to allow for rich text formatting
+  ///
+  ///use key `fnT` to [text] on convert to map and from map
+  final List<AText> text;
+
+  ///List of references associated with the footnote
+  ///
+  /// Each reference is represented by a [Reference] object
+  ///
+  final List<Reference>? references;
+}
 ```
 
 ## Reference object
