@@ -266,7 +266,7 @@ class Content {
 |an| String | no| anottation of this text||[❌]
 |cm| String | no | commentary of this text||[❌]
 |rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**||[❌]
-|fn| String| no| footnotes of this text ***Not implemented yet||[❌]
+|fn| List[Footnote]| no| footnotes of this text ||[✅]
 |pr| bool| no| use this if is new line and need to Capitalize the first word||[✅]
 
 > [!Update]
