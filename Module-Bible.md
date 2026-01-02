@@ -245,8 +245,12 @@ class Content {
   Map<String, dynamic>? attributes; //at
   List<String>? refLexicos; //[rS] old version / [rL] to new version
   //Citation form for the term, don`t necessary match the lexicon reference
-  String? lemma
+  String? lemma //le
   /// texts with formatting
+
+  ///texts with formatting
+  ///
+  ///each `[texts]` inherits the attributes from the `[attributes]` abouve, so if the [attributes] has `bold = true`, and the [texts] dont has bold, [texts] need to have the attribute `bold = false` to reverse
   List<AText>? texts; //Ts
   String? anottation; //an
   String? comment; // cm
@@ -258,11 +262,11 @@ class Content {
   ///the first letter will be bold
   bool? paragraph; //pr
   /// indentation level for the content
-  int? indentation;
+  int? indentation; //in
   /// additional metadata for the content
-  Map<String, dynamic>? metadata;
+  Map<String, dynamic>? metadata; //md
   /// quote for the content
-  String? quote;
+  String? quote; //qt
 }
 ```
 | key Name| Type| Required| Description|Values Description|Implemented?
@@ -272,6 +276,8 @@ class Content {
 | tC| String| yes| type of content, see [example](#example-of-content-with-title)| [verse, title] [v,t] => new version allow simplified|[✅]
 | at| Json [Attribute](#attributes-object)| yes | the Attributes related to this text| [bold, italic, underline, color (int value), backgroundColor (int value), [jesuswords](#example-of-content-with-jesus-words-in-highlight) (true or false), fontSize (add to font), highlight (used with the user data, do not include on bible database)]|[✅]
 |rL| String| no| list of lexico references, flag BibleVersion hasStrong = true| See [example](#example-of-content-with-lexico-reference)|[✅]
+|le| String| no| citation for the term, dont necessary need to be the lexico, for example the text bring the word 'gracios' and the lemma 'grace'||[❌]
+|Ts| List [AText](#atext-object)|yes| list of text with the attributes(style) of the text, this will be used insted of [T] in the Aletheia Bible versions after 1.0.22||[✅]
 |an| String | no| anottation of this text||[❌]
 |cm| String | no | commentary of this text||[❌]
 |rf| List [Reference](#reference-object)| no| List of references of this text, see **Reference**, this is typacally used on Type of Content = title||[✅]
